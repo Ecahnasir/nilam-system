@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<title>Sistem NILAM</title>
+
+<style>
+body { font-family: Arial; background:#f5f7fa; padding:20px; }
+.container { max-width:600px; margin:auto; background:white; padding:20px; border-radius:10px; }
+input, select, button { width:100%; padding:10px; margin:5px 0; }
+button { background:#2563eb; color:white; border:none; cursor:pointer; }
+table { width:100%; margin-top:20px; border-collapse: collapse; }
+th, td { border:1px solid #ddd; padding:8px; text-align:left; }
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+<h2>📚 Rekod NILAM</h2>
+
+<input id="nama" placeholder="Nama Murid">
+
+<select id="kelas">
+<option>1 Amanah</option>
+<option>2 Bestari</option>
+<option>3 Cemerlang</option>
+</select>
+
+<input id="buku" placeholder="Nama Buku">
+
+<button onclick="tambah()">Hantar</button>
+
+<table id="jadual">
+<tr><th>Nama</th><th>Kelas</th><th>Buku</th></tr>
+</table>
+</div>
+
+<script>
+function tambah(){
+  let nama = document.getElementById("nama").value;
+  let kelas = document.getElementById("kelas").value;
+  let buku = document.getElementById("buku").value;
+
+  if(nama=="" || buku==""){
+    alert("Sila isi semua maklumat!");
+    return;
+  }
+
+  let row = document.getElementById("jadual").insertRow();
+  row.insertCell(0).innerHTML = nama;
+  row.insertCell(1).innerHTML = kelas;
+  row.insertCell(2).innerHTML = buku;
+
+  document.getElementById("nama").value="";
+  document.getElementById("buku").value="";
+}
+</script>
+
+</body>
+</html>
